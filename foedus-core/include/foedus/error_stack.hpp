@@ -308,6 +308,7 @@ inline ErrorStack& ErrorStack::operator=(const ErrorStack &other) {
 
   // this copy assignment is actually a move assignment.
   // checked_/custom_message_ are mutable for that.
+  clear_custom_message();
   custom_message_ = other.custom_message_;  // steal.
   other.custom_message_ = CXX11_NULLPTR;  // simply stolen. much more efficient.
   stack_depth_ = other.stack_depth_;
