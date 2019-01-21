@@ -173,7 +173,7 @@ TpccDriver::Result TpccDriver::run() {
     }
 
 #ifndef OLAP_MODE
-    const uint64_t kMaxWaitMs = 180 * 1000;
+    const uint64_t kMaxWaitMs = 720 * 1000;
     const uint64_t kIntervalMs = 10;
 #else  // OLAP_MODE
     const uint64_t kMaxWaitMs = 1000 * 1000;
@@ -665,6 +665,8 @@ int driver_main(int argc, char **argv) {
     << ", Hot record threshold: " << options.storage_.hot_threshold_
     << ", RLL:" << options.xct_.enable_retrospective_lock_list_
     << std::endl;
+
+  options.prescreen(&std::cout);
 
   TpccDriver::Result result;
   {
